@@ -3,20 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>予約確認</title>
+  <title>予約確認｜サポートサービス比較</title>
+  <meta name="theme-color" content="#05203C">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Outfit:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="index-style.css">
   <link rel="stylesheet" href="confirm-style.css">
 </head>
 <body>
 
-  <header>
-    <span>予約確認・履歴</span>
-    <a class="header-link" href="index.html">比較に戻る</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="サポートサービス比較 トップ">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0770E3"/>
+          <rect x="6" y="16" width="5" height="10" rx="1.5" fill="#fff" opacity=".55"/>
+          <rect x="13.5" y="9" width="5" height="17" rx="1.5" fill="#fff"/>
+          <rect x="21" y="13" width="5" height="13" rx="1.5" fill="#fff" opacity=".8"/>
+        </svg>
+        <span class="brand-name">サポートサービス比較</span>
+      </a>
+      <a class="nav-pill" href="index.html">比較にもどる</a>
+    </div>
   </header>
 
-  <div class="container">
-    <div class="section-title">現在の予約状況</div>
+  <section class="page-hero">
+    <div class="page-hero-inner page-hero-inner--narrow">
+      <h1>予約確認</h1>
+      <p>この端末で予約した内容を表示します。</p>
+    </div>
+  </section>
 
-    <div class="card-list" id="reservation-container">
+  <div class="page page--narrow">
+    <div id="reservation-container">
       <!-- JavaScriptで動的に表示します -->
     </div>
   </div>

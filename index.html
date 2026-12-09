@@ -5,65 +5,102 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>家事・育児・介護サポート比較</title>
   <meta name="description" content="家事・育児・介護サポートを、地域・利用日・料金で比べられる比較サイト（授業用の架空サイト）。">
+  <meta name="theme-color" content="#05203C">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305203C'/%3E%3Crect x='6' y='16' width='5' height='10' rx='1.5' fill='%2384E9FF'/%3E%3Crect x='13.5' y='9' width='5' height='17' rx='1.5' fill='%230770E3'/%3E%3Crect x='21' y='13' width='5' height='13' rx='1.5' fill='%2384E9FF'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Outfit:wght@600;700;800&display=swap">
   <link rel="stylesheet" href="index-style.css">
 </head>
 <body>
 
-  <header>
-    <span class="header-title">サポートサービス比較</span>
-    <a class="header-link" href="confirm.html">予約確認</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="サポートサービス比較 トップ">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0770E3"/>
+          <rect x="6" y="16" width="5" height="10" rx="1.5" fill="#fff" opacity=".55"/>
+          <rect x="13.5" y="9" width="5" height="17" rx="1.5" fill="#fff"/>
+          <rect x="21" y="13" width="5" height="13" rx="1.5" fill="#fff" opacity=".8"/>
+        </svg>
+        <span class="brand-name">サポートサービス比較</span>
+      </a>
+      <a class="nav-pill" href="confirm.html">予約確認</a>
+    </div>
   </header>
 
-  <div class="container">
-
-    <!-- 検索条件（URLの ?type=&when=&region= と連動） -->
-    <section class="search-panel" aria-label="検索条件">
-      <div class="seg-row">
-        <span class="seg-label">ジャンル</span>
-        <div class="seg" id="seg-type" role="group" aria-label="ジャンル"></div>
-      </div>
-      <div class="seg-row">
-        <span class="seg-label">利用日</span>
-        <div class="seg" id="seg-when" role="group" aria-label="利用日"></div>
-      </div>
-      <div class="seg-row seg-row--region">
-        <span class="seg-label">地域</span>
-        <div class="region-chips" id="region-chips" role="group" aria-label="地域"></div>
-      </div>
-    </section>
-
-    <p class="result-summary" id="summary" aria-live="polite">検索中…</p>
-    <div id="notice"></div>
-
-    <!-- 翌日以降：日付ごとの最安値 -->
-    <section class="date-strip-wrap" id="date-strip-wrap" hidden>
-      <div class="strip-head">
-        <span>日付で比べる <small>（各日の最安値）</small></span>
-        <button class="btn-text" id="btn-clear-date" type="button" hidden>最安日の表示にもどす</button>
-      </div>
-      <div class="date-strip" id="date-strip"></div>
-    </section>
-
-    <div class="filter-tags" id="cat-tags" aria-label="サービスの種類"></div>
-
-    <div class="sort-row">
-      <span id="count">—</span>
-      <label>並び替え
-        <select id="sort">
-          <option value="price">合計が安い順</option>
-          <option value="hourly">1時間あたりが安い順</option>
-          <option value="date">利用日が早い順</option>
-        </select>
-      </label>
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <svg class="hero-line" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path pathLength="1" d="M0 150 C 90 140, 150 60, 240 84 S 380 170, 470 128 S 620 40, 720 70 S 860 150, 950 100 S 1090 30, 1200 62" />
+        <circle cx="240" cy="84" r="5" /><circle cx="470" cy="128" r="5" /><circle cx="720" cy="70" r="5" /><circle cx="950" cy="100" r="5" />
+      </svg>
     </div>
+    <div class="hero-inner">
+      <h1>家事・育児・介護を、<br class="br-sp">料金でならべて比べる</h1>
+      <p class="hero-lead">地域と利用日を選ぶと、事業者ごとの合計料金が安い順に並びます。</p>
 
-    <div class="card-list" id="results"></div>
-
-    <div class="foot-actions">
-      <button class="btn-sub" id="btn-copy" type="button">この検索のリンクをコピー</button>
+      <!-- 検索条件（URLの ?type=&when=&region= と連動） -->
+      <section class="search" aria-label="検索条件">
+        <div class="search-row">
+          <div class="field">
+            <span class="field-label" id="lbl-type">ジャンル</span>
+            <div class="seg" id="seg-type" role="group" aria-labelledby="lbl-type"></div>
+          </div>
+          <div class="field">
+            <span class="field-label" id="lbl-when">利用日</span>
+            <div class="seg" id="seg-when" role="group" aria-labelledby="lbl-when"></div>
+          </div>
+        </div>
+        <div class="field field--region">
+          <span class="field-label" id="lbl-region">地域</span>
+          <div class="region-chips" id="region-chips" role="group" aria-labelledby="lbl-region"></div>
+        </div>
+      </section>
     </div>
-    <p class="foot-note">※ 授業用の架空サイトです。料金・空き状況・事業者はすべてダミーです。<br>Kiyora 家事サポートの料金は、Kiyora が公開しているデータから取得しています。</p>
+  </section>
+
+  <div class="layout">
+    <aside class="side" aria-label="絞り込み">
+      <div class="panel">
+        <h2 class="panel-title">サービスの種類</h2>
+        <div class="cat-list" id="cat-tags"></div>
+      </div>
+      <div class="panel panel-note">
+        <h2 class="panel-title">比べ方</h2>
+        <p>料金は<strong>2時間利用した場合の合計</strong>にそろえています。他チームのサイトの空き状況は目安で、予約の前に各サイトで確認します。</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="result-head">
+        <h2 class="result-title" id="summary" aria-live="polite">検索中…</h2>
+        <button class="btn-ghost" id="btn-copy" type="button">この検索のリンクをコピー</button>
+      </div>
+      <div id="notice"></div>
+
+      <!-- 翌日以降：日付ごとの最安値 -->
+      <section class="panel date-panel" id="date-strip-wrap" hidden>
+        <div class="date-head">
+          <h3>日付ごとの最安値</h3>
+          <button class="btn-text" id="btn-clear-date" type="button" hidden>最安日の表示にもどす</button>
+        </div>
+        <div class="date-strip" id="date-strip"></div>
+      </section>
+
+      <div class="sort-tabs" id="sort-tabs" role="group" aria-label="並び替え"></div>
+      <p class="count-line" id="count" aria-live="polite">—</p>
+
+      <div class="results" id="results"></div>
+    </main>
   </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p>授業用の架空サイトです。実際のサービスはありません。</p>
+      <p>Kiyora 家事サポートの料金は、Kiyora が公開しているデータから取得しています。ほかの事業者はサイトの料金式を反映したものか、サンプルです。</p>
+    </div>
+  </footer>
 
   <script src="providers.js"></script>
   <script src="index-script.js"></script>

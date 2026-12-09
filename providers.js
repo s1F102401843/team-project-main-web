@@ -36,16 +36,16 @@
 
   // カテゴリ（Kiyora の標準カテゴリ cleaning / cooking / laundry / organizing / special に合わせる）
   var CATEGORIES = {
-    cleaning: { type: "housework", label: "おそうじ", emoji: "✨", color: "#C8E6C9" },
-    cooking: { type: "housework", label: "お料理", emoji: "🍳", color: "#FFE0B2" },
-    laundry: { type: "housework", label: "お洗濯", emoji: "👕", color: "#B3E5FC" },
-    organizing: { type: "housework", label: "整理収納", emoji: "📦", color: "#D1C4E9" },
-    special: { type: "housework", label: "スペシャル", emoji: "🌟", color: "#F8BBD0" },
-    shopping: { type: "housework", label: "お買い物", emoji: "🛒", color: "#DCEDC8" },
-    regular: { type: "housework", label: "定期プラン", emoji: "🔁", color: "#E1BEE7" },
-    childcare: { type: "care", label: "一時保育", emoji: "🧸", color: "#FFE082" },
-    sickchild: { type: "care", label: "病児保育", emoji: "🚑", color: "#81D4FA" },
-    nursing: { type: "care", label: "訪問看護・介護", emoji: "🩺", color: "#F8BBD0" }
+    cleaning: { type: "housework", mark: "掃", label: "おそうじ", emoji: "✨", color: "#C8E6C9" },
+    cooking: { type: "housework", mark: "食", label: "お料理", emoji: "🍳", color: "#FFE0B2" },
+    laundry: { type: "housework", mark: "洗", label: "お洗濯", emoji: "👕", color: "#B3E5FC" },
+    organizing: { type: "housework", mark: "整", label: "整理収納", emoji: "📦", color: "#D1C4E9" },
+    special: { type: "housework", mark: "特", label: "スペシャル", emoji: "🌟", color: "#F8BBD0" },
+    shopping: { type: "housework", mark: "買", label: "お買い物", emoji: "🛒", color: "#DCEDC8" },
+    regular: { type: "housework", mark: "定", label: "定期プラン", emoji: "🔁", color: "#E1BEE7" },
+    childcare: { type: "care", mark: "保", label: "一時保育", emoji: "🧸", color: "#FFE082" },
+    sickchild: { type: "care", mark: "病", label: "病児保育", emoji: "🚑", color: "#81D4FA" },
+    nursing: { type: "care", mark: "介", label: "訪問看護・介護", emoji: "🩺", color: "#F8BBD0" }
   };
 
   // 「翌日以降」で比べる日数（明日から何日ぶんか）
