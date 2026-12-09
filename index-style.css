@@ -248,3 +248,9 @@ header {
 .param-table th { background: #F2F4F5; color: var(--sub-text); }
 .param-table code { background: #F2F4F5; padding: 1px 5px; border-radius: 4px; }
 .links-h2 { font-size: 0.95rem; margin: 24px 0 8px; }
+
+/* 他チームのサイト連携まわり */
+.notice.notice-info { background: #E8F1FB; color: #1F5A99; }
+.chip.sample { background: #ECEFF1; color: #607D8B; border: 1px dashed #B0BEC5; }
+.card-price.card-price-none { font-size: 1rem; color: var(--sub-text); }
+.card-price.card-price-none small { display: inline; }

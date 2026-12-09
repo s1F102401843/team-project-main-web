@@ -48,6 +48,21 @@
 
   document.getElementById("pattern").textContent = base + "index.html?type=◯◯&when=◯◯&region=◯◯";
 
+  // 連携中のサイト一覧（providers.js の SOURCES から作る）
+  var KIND = { json: "公開JSONを取得", spec: "料金式を反映", dummy: "サンプル" };
+  var regionName = {};
+  C.REGIONS.forEach(function (r) { regionName[r.id] = r.label; });
+  document.getElementById("sources-root").innerHTML =
+    '<table class="param-table"><thead><tr><th>サイト</th><th>連携方法</th><th>地域</th><th>状態</th></tr></thead><tbody>' +
+    C.SOURCES.filter(function (s) { return s.type === "housework" && !s.sample; }).map(function (s) {
+      var link = s.url || s.base;
+      var status = s.enabled === false ? "対象外：" + esc(s.disabledReason || "") : (s.tentative ? "地域は仮置き" : "連携中");
+      return "<tr><td>" + (link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(s.name) + "</a>" : esc(s.name)) + "</td>" +
+        "<td>" + esc(KIND[s.kind] || s.kind) + "</td>" +
+        "<td>" + s.regions.map(function (id) { return esc(regionName[id]); }).join("・") + "</td>" +
+        "<td>" + status + "</td></tr>";
+    }).join("") + "</tbody></table>";
+
   function copy(text, btn, doneText) {
     function done() {
       if (!btn) return;

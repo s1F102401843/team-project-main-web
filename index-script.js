@@ -29,6 +29,8 @@
     });
   }
   function yen(n) { return "¥" + Math.round(n).toLocaleString("ja-JP"); }
+  // 料金が未掲載（total が null）のサイトは、並び替えでは最後に回す
+  function val(n) { return n === null || n === undefined ? Infinity : n; }
 
   function syncUrl() {
     var q = new URLSearchParams();
@@ -106,7 +108,9 @@
     var cheapestDate = "";
     if (state.when === "later") {
       var minByDate = {};
+      var unpricedDate = {};
       availablePool.forEach(function (o) {
+        if (o.total === null || o.total === undefined) { unpricedDate[o.date] = true; return; }
         if (minByDate[o.date] === undefined || o.total < minByDate[o.date]) minByDate[o.date] = o.total;
       });
       var best = Infinity;
@@ -116,11 +120,12 @@
       if (state.date && r.dates.indexOf(state.date) === -1) state.date = "";
       $("date-strip").innerHTML = r.dates.map(function (d) {
         var v = minByDate[d];
-        var cls = "strip-day" + (state.date === d ? " is-selected" : "") + (v === undefined ? " is-off" : "") + (d === cheapestDate ? " is-best" : "");
+        var off = v === undefined && !unpricedDate[d];
+        var cls = "strip-day" + (state.date === d ? " is-selected" : "") + (off ? " is-off" : "") + (d === cheapestDate ? " is-best" : "");
         var dow = C.weekday(d);
-        return '<button type="button" class="' + cls + '" data-date="' + d + '"' + (v === undefined ? " disabled" : "") + ">" +
+        return '<button type="button" class="' + cls + '" data-date="' + d + '"' + (off ? " disabled" : "") + ">" +
           '<span class="sd-dow' + (dow === 0 ? " sun" : dow === 6 ? " sat" : "") + '">' + C.dateLabel(d).replace(/（.*/, "") + "（" + "日月火水木金土".charAt(dow) + "）</span>" +
-          '<span class="sd-price">' + (v === undefined ? "満席" : yen(v)) + "</span>" +
+          '<span class="sd-price">' + (v === undefined ? (off ? "満席" : "料金未掲載") : yen(v)) + "</span>" +
           (d === cheapestDate ? '<span class="sd-badge">最安</span>' : "") + "</button>";
       }).join("");
       $("date-strip-wrap").hidden = false;
@@ -134,7 +139,7 @@
         availablePool.forEach(function (o) {
           var key = o.sourceId + "|" + o.serviceId;
           var cur = bestBy[key];
-          if (!cur || o.total < cur.total || (o.total === cur.total && o.date < cur.date)) bestBy[key] = o;
+          if (!cur || val(o.total) < val(cur.total) || (val(o.total) === val(cur.total) && o.date < cur.date)) bestBy[key] = o;
         });
         rows = Object.keys(bestBy).map(function (k) { return bestBy[k]; });
       }
@@ -145,9 +150,14 @@
 
     // 並び替え
     rows.sort(function (a, b) {
-      if (state.sort === "hourly") return a.hourly - b.hourly || a.total - b.total;
-      if (state.sort === "date") return a.date < b.date ? -1 : a.date > b.date ? 1 : a.total - b.total;
-      return a.total - b.total || (a.date < b.date ? -1 : 1);
+      var ta = val(a.total), tb = val(b.total);
+      var cmpTotal = ta === tb ? 0 : ta < tb ? -1 : 1;
+      if (state.sort === "hourly") {
+        var ha = val(a.hourly), hb = val(b.hourly);
+        return ha === hb ? cmpTotal : ha < hb ? -1 : 1;
+      }
+      if (state.sort === "date") return a.date < b.date ? -1 : a.date > b.date ? 1 : cmpTotal;
+      return cmpTotal || (a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
     });
 
     // 見出し
@@ -155,11 +165,14 @@
       "翌日以降" + (state.date ? "（" + C.dateLabel(state.date) + "）" : "（" + C.dateLabel(r.dates[0]) + "〜" + C.dateLabel(r.dates[r.dates.length - 1]) + "）");
     var regionLabel = C.REGIONS.filter(function (x) { return x.id === state.region; })[0].label;
     $("summary").innerHTML = typeInfo.emoji + " <strong>" + typeInfo.label + "</strong>・" + whenText + "・📍<strong>" + regionLabel + "</strong>";
-    $("count").textContent = rows.length + "件" + (rows.length ? "（最安 " + yen(Math.min.apply(null, rows.map(function (o) { return o.total; }))) + "〜）" : "");
+    var priced = rows.filter(function (o) { return o.total !== null && o.total !== undefined; });
+    $("count").textContent = rows.length + "件" + (priced.length ? "（最安 " + yen(Math.min.apply(null, priced.map(function (o) { return o.total; }))) + "〜）" : "");
 
     // 通知
     $("notice").innerHTML = r.errors.map(function (e) {
       return '<div class="notice">' + esc(e.source.name) + "：" + esc(e.message) + "。ほかの事業者のみ表示しています。</div>";
+    }).join("") + (r.notes || []).map(function (n) {
+      return '<div class="notice notice-info">' + esc(n.source.name) + "：" + esc(n.message) + "</div>";
     }).join("");
 
     // カード
@@ -169,16 +182,17 @@
         (state.when === "today" ? "「翌日以降」や別の地域もお試しください。" : "別の地域や種類もお試しください。") + "</div>";
       return;
     }
-    var minTotal = rows.reduce(function (m, o) { return Math.min(m, o.total); }, Infinity);
+    var minTotal = rows.reduce(function (m, o) { return Math.min(m, val(o.total)); }, Infinity);
     $("results").innerHTML = rows.map(function (o, i) {
       var key = o.sourceId + "|" + o.serviceId + "|" + o.date;
       rowsByKey[key] = o;
       var cat = C.CATEGORIES[o.category] || C.CATEGORIES.special;
-      var isBest = rows.length > 1 && o.total === minTotal && state.sort === "price" && i === 0;
+      var isBest = rows.length > 1 && minTotal !== Infinity && o.total === minTotal && state.sort === "price" && i === 0;
       var dateText = C.dateLabel(o.date) + (state.when === "later" && !state.date ? "（最安日）" : "");
       var slots = o.slotsLeft <= 2 ? '<span class="slots low">残りわずか</span>' : '<span class="slots">空きあり</span>';
+      if (o.estimated) slots = slots.replace("</span>", "（目安）</span>");
       var rating = o.rating ? " ★ " + o.rating + (o.reviews ? "（" + o.reviews + "件の口コミ）" : "") : "";
-      var tags = (o.tags || []).map(function (t) { return '<span class="chip ' + (t.up ? "up" : "down") + '">' + esc(t.text) + "</span>"; }).join("");
+      var tags = (o.dummy ? '<span class="chip sample">サンプル</span>' : "") + (o.tags || []).map(function (t) { return '<span class="chip ' + (t.up ? "up" : "down") + '">' + esc(t.text) + "</span>"; }).join("");
       var button = o.external
         ? '<a class="btn-reserve btn-link" href="' + esc(o.url) + '" target="_blank" rel="noopener">公式サイトで予約する <span aria-hidden="true">↗</span></a>'
         : '<button type="button" class="btn-reserve" data-reserve="' + esc(key) + '">このプランを予約する</button>';
@@ -190,7 +204,9 @@
             '<div class="card-title">' + esc(o.providerName) + (o.serviceName && o.serviceName !== cat.label ? "<small>" + esc(o.serviceName) + "</small>" : "") + "</div>" +
             '<div class="card-info">📍 ' + esc(o.area) + "<br>📅 " + dateText + "・" + o.hours + "時間 " + slots + (rating ? "<br>" + rating : "") + "</div>" +
             (tags ? '<div class="chips">' + tags + "</div>" : "") +
-            '<div class="card-price">' + yen(o.total) + '<small> / ' + o.hours + "時間（1時間あたり " + yen(o.hourly) + "）</small></div>" +
+            (o.total === null || o.total === undefined
+              ? '<div class="card-price card-price-none">料金は公式サイトで確認<small> / ' + o.hours + "時間</small></div>"
+              : '<div class="card-price">' + yen(o.total) + '<small> / ' + o.hours + "時間（1時間あたり " + yen(o.hourly) + "）</small></div>") +
             button +
           "</div>" +
         "</div>"
