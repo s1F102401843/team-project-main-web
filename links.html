@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>リンク一覧（32通り）｜サポートサービス比較</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="index-style.css">
+</head>
+<body>
+
+  <header>
+    <span class="header-title">リンク一覧（32通り）</span>
+    <a class="header-link" href="index.html">比較</a>
+  </header>
+
+  <div class="container">
+    <p class="links-intro">
+      LINE の分岐（<strong>ジャンル 2 × 利用日 2 × 地域 8 = 32通り</strong>）に対応するリンクです。<br>
+      このリンクを開くと、<strong>条件が入った状態で検索が完了した結果</strong>がすぐに表示されます。
+    </p>
+
+    <div class="links-tools">
+      <button class="btn-sub" id="btn-copy-csv" type="button">32件をCSVでコピー</button>
+      <button class="btn-sub" id="btn-download-csv" type="button">CSVをダウンロード</button>
+    </div>
+
+    <div id="links-root"></div>
+
+    <h2 class="links-h2">リンクの作り方（LINE の分岐から組み立てる場合）</h2>
+    <table class="param-table">
+      <thead><tr><th>パラメータ</th><th>値</th></tr></thead>
+      <tbody>
+        <tr><td><code>type</code></td><td><code>housework</code>（家事）／<code>care</code>（育児・介護）</td></tr>
+        <tr><td><code>when</code></td><td><code>today</code>（当日利用）／<code>later</code>（翌日以降）</td></tr>
+        <tr><td><code>region</code></td><td><code>hokkaido</code> 北海道／<code>tohoku</code> 東北／<code>kanto</code> 関東／<code>chubu</code> 中部／<code>kinki</code> 近畿／<code>chugoku</code> 中国／<code>shikoku</code> 四国／<code>kyushu</code> 九州（沖縄は除く）</td></tr>
+        <tr><td><code>date</code>（任意）</td><td><code>2026-12-12</code> のように、翌日以降のとき日付まで指定</td></tr>
+      </tbody>
+    </table>
+    <p class="links-intro" style="margin-top:12px;">
+      形：<code id="pattern">…</code>
+    </p>
+    <p class="foot-note">※ 授業用の架空サイトです。</p>
+  </div>
+
+  <script src="providers.js"></script>
+  <script src="links-script.js"></script>
+</body>
+</html>

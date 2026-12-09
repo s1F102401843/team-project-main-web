@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>家事・育児・介護サポート比較</title>
+  <meta name="description" content="家事・育児・介護サポートを、地域・利用日・料金で比べられる比較サイト（授業用の架空サイト）。">
+  <link rel="stylesheet" href="index-style.css">
+</head>
+<body>
+
+  <header>
+    <span class="header-title">サポートサービス比較</span>
+    <a class="header-link" href="confirm.html">予約確認</a>
+  </header>
+
+  <div class="container">
+
+    <!-- 検索条件（URLの ?type=&when=&region= と連動） -->
+    <section class="search-panel" aria-label="検索条件">
+      <div class="seg-row">
+        <span class="seg-label">ジャンル</span>
+        <div class="seg" id="seg-type" role="group" aria-label="ジャンル"></div>
+      </div>
+      <div class="seg-row">
+        <span class="seg-label">利用日</span>
+        <div class="seg" id="seg-when" role="group" aria-label="利用日"></div>
+      </div>
+      <div class="seg-row seg-row--region">
+        <span class="seg-label">地域</span>
+        <div class="region-chips" id="region-chips" role="group" aria-label="地域"></div>
+      </div>
+    </section>
+
+    <p class="result-summary" id="summary" aria-live="polite">検索中…</p>
+    <div id="notice"></div>
+
+    <!-- 翌日以降：日付ごとの最安値 -->
+    <section class="date-strip-wrap" id="date-strip-wrap" hidden>
+      <div class="strip-head">
+        <span>日付で比べる <small>（各日の最安値）</small></span>
+        <button class="btn-text" id="btn-clear-date" type="button" hidden>最安日の表示にもどす</button>
+      </div>
+      <div class="date-strip" id="date-strip"></div>
+    </section>
+
+    <div class="filter-tags" id="cat-tags" aria-label="サービスの種類"></div>
+
+    <div class="sort-row">
+      <span id="count">—</span>
+      <label>並び替え
+        <select id="sort">
+          <option value="price">合計が安い順</option>
+          <option value="hourly">1時間あたりが安い順</option>
+          <option value="date">利用日が早い順</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="card-list" id="results"></div>
+
+    <div class="foot-actions">
+      <button class="btn-sub" id="btn-copy" type="button">この検索のリンクをコピー</button>
+    </div>
+    <p class="foot-note">※ 授業用の架空サイトです。料金・空き状況・事業者はすべてダミーです。<br>Kiyora 家事サポートの料金は、Kiyora が公開しているデータから取得しています。</p>
+  </div>
+
+  <script src="providers.js"></script>
+  <script src="index-script.js"></script>
+</body>
+</html>
