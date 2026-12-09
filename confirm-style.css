@@ -1,30 +1,26 @@
 /* 予約確認ページだけの追加スタイル（共通部分は index-style.css） */
 .page--narrow, .page-hero-inner--narrow { max-width: 560px; }
 
-.ticket { background: var(--card); border-radius: 18px; box-shadow: var(--shadow-up); animation: pop .6s .1s var(--ease) both; }
-.ticket-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 18px 22px 14px; }
-.ticket-id { font-family: var(--font-num); font-size: .84rem; color: var(--sub); }
-.status-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--green-l); color: var(--green); font-size: .78rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
-.status-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.ticket { background: var(--paper); border-top: 2px solid var(--brass); box-shadow: var(--shadow-up); animation: rise .8s .1s var(--ease) both; }
+.ticket-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 22px 28px 14px; }
+.ticket-id { font-family: var(--font-num); font-size: 1.05rem; color: var(--sub); }
+.status-badge { display: inline-flex; align-items: center; gap: 8px; color: var(--moss); font-size: .8rem; letter-spacing: .14em; border: 1px solid #B6CDBF; padding: 1px 12px; }
+.status-badge::before { content: ""; width: 5px; height: 5px; background: currentColor; transform: rotate(45deg); }
 
-.ticket-body { padding: 4px 22px 20px; }
-.ticket-title { font-size: 1.2rem; font-weight: 800; line-height: 1.45; margin-bottom: 14px; }
-.info-row { display: flex; gap: 12px; padding: 9px 0; border-top: 1px solid #E8EDF3; font-size: .9rem; }
-.info-label { width: 76px; flex-shrink: 0; color: var(--sub); }
-.info-value { font-weight: 500; }
-.info-value--price { font-family: var(--font-num); font-size: 1.35rem; font-weight: 800; line-height: 1.3; }
-.info-value--price small { font-family: var(--font); font-size: .76rem; font-weight: 500; color: var(--sub); margin-left: 6px; }
+.ticket-body { padding: 6px 28px 26px; }
+.ticket-title { font-family: var(--font-head); font-size: 1.35rem; font-weight: 700; line-height: 1.55; letter-spacing: .06em; margin-bottom: 18px; }
+.info-row { display: flex; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); font-size: .92rem; }
+.info-label { width: 84px; flex-shrink: 0; color: var(--sub); font-size: .84rem; letter-spacing: .1em; }
+.info-value { }
+.info-value--price { font-family: var(--font-num); font-size: 1.9rem; font-weight: 600; line-height: 1.2; }
+.info-value--price small { font-family: var(--font); font-size: .76rem; font-weight: 400; color: var(--sub); margin-left: 10px; letter-spacing: .04em; }
 
-/* 切り取り線 */
-.ticket-cut { position: relative; border-top: 2px dashed var(--line); margin: 0; }
-.ticket-cut::before, .ticket-cut::after { content: ""; position: absolute; top: -10px; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); }
-.ticket-cut::before { left: -9px; }
-.ticket-cut::after { right: -9px; }
-.ticket-foot { padding: 14px 22px 18px; }
-.btn-cancel { width: 100%; background: #fff; color: var(--red); border: 1.5px solid #E7B9B3; padding: 11px; border-radius: 10px; font-size: .88rem; font-weight: 700; cursor: pointer; transition: background .2s, border-color .2s; }
-.btn-cancel:hover { background: var(--red-l); border-color: var(--red); }
+.ticket-cut { border-top: 1px solid var(--ink); margin: 0 28px; }
+.ticket-foot { padding: 18px 28px 26px; }
+.btn-cancel { width: 100%; background: transparent; color: var(--copper); border: 1px solid #D9BFA4; padding: 12px; font-size: .86rem; letter-spacing: .14em; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+.btn-cancel:hover { background: var(--copper); border-color: var(--copper); color: #fff; }
 
-.empty-state { background: var(--card); border-radius: 18px; box-shadow: var(--shadow-up); padding: 40px 22px; text-align: center; color: var(--sub); line-height: 1.8; }
-.empty-state strong { display: block; color: var(--ink); font-size: 1.05rem; margin-bottom: 4px; }
-.empty-state a { display: inline-block; margin-top: 16px; background: var(--blue); color: #fff; text-decoration: none; font-weight: 700; font-size: .9rem; padding: 10px 22px; border-radius: 10px; }
-.empty-state a:hover { background: var(--blue-d); }
+.empty-state { background: var(--paper); border-top: 2px solid var(--brass); box-shadow: var(--shadow-up); padding: 52px 28px; text-align: center; color: var(--sub); line-height: 2; }
+.empty-state strong { display: block; font-family: var(--font-head); color: var(--ink); font-size: 1.15rem; letter-spacing: .08em; margin-bottom: 4px; }
+.empty-state a { display: inline-block; margin-top: 22px; background: var(--sumi); color: #fff; text-decoration: none; font-size: .88rem; letter-spacing: .14em; padding: 12px 28px; border: 1px solid var(--sumi); transition: background .3s, color .3s, border-color .3s; }
+.empty-state a:hover { background: var(--brass); border-color: var(--brass); color: var(--sumi); }

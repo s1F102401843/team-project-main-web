@@ -92,7 +92,7 @@
     $("count").textContent = "";
     $("sort-tabs").innerHTML = "";
     $("results").className = "results";
-    var sk = '<div class="offer skeleton"><div class="sk sk-tile"></div><div class="sk-col"><div class="sk sk-line"></div><div class="sk sk-line short"></div></div><div class="sk sk-price"></div></div>';
+    var sk = '<div class="offer skeleton"><div class="sk-col"><div class="sk sk-line"></div><div class="sk sk-line short"></div></div><div class="sk sk-price"></div></div>';
     $("results").innerHTML = sk + sk + sk;
     $("date-strip-wrap").hidden = true;
     C.search(state).then(function (r) {
@@ -250,18 +250,18 @@
         return '<span class="chip ' + (t.up ? "up" : "down") + '">' + esc(t.text) + "</span>";
       }).join("");
       var button = o.external
-        ? '<a class="btn-reserve" href="' + esc(o.url) + '" target="_blank" rel="noopener">公式サイトで予約<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 5 11"/></svg></a>'
+        ? '<a class="btn-reserve" href="' + esc(o.url) + '" target="_blank" rel="noopener">公式サイトで予約する</a>'
         : '<button type="button" class="btn-reserve" data-reserve="' + esc(key) + '">予約に進む</button>';
       var priceBlock = hasPrice(o)
         ? '<div class="price">' + yen(o.total) + '</div><div class="price-unit">' + o.hours + "時間の合計・1時間あたり " + yen(o.hourly) + "</div>"
         : '<div class="price price-none">料金は公式サイトで確認</div><div class="price-unit">' + o.hours + "時間・料金の記載なし</div>";
       var service = esc(o.serviceName || cat.label);
       return (
-        '<article class="offer' + (isBest ? " is-best" : "") + '" style="--i:' + Math.min(i, 8) + ';--tile:' + cat.color + '">' +
-          (isBest ? '<span class="ribbon">最安</span>' : "") +
+        '<article class="offer' + (isBest ? " is-best" : "") + '" style="--i:' + Math.min(i, 8) + '">' +
+          (isBest ? '<span class="ribbon">最安値</span>' : "") +
           '<div class="offer-main">' +
-            '<div class="tile" aria-hidden="true">' + cat.mark + "</div>" +
             '<div class="offer-body">' +
+              '<p class="offer-cat">' + cat.label + "</p>" +
               '<h3 class="offer-name">' + esc(o.providerName) + "</h3>" +
               '<p class="offer-service">' + service + "</p>" +
               '<p class="offer-area">' + esc(o.area) + "</p>" +

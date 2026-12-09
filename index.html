@@ -5,24 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>家事・育児・介護サポート比較</title>
   <meta name="description" content="家事・育児・介護サポートを、地域・利用日・料金で比べられる比較サイト（授業用の架空サイト）。">
-  <meta name="theme-color" content="#05203C">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305203C'/%3E%3Crect x='6' y='16' width='5' height='10' rx='1.5' fill='%2384E9FF'/%3E%3Crect x='13.5' y='9' width='5' height='17' rx='1.5' fill='%230770E3'/%3E%3Crect x='21' y='13' width='5' height='13' rx='1.5' fill='%2384E9FF'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#111917">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111917'/%3E%3Crect x='4.5' y='4.5' width='23' height='23' fill='none' stroke='%23B08D57' stroke-width='1.2'/%3E%3Cpath d='M11 22V10M16 22V13M21 22V16' stroke='%23D8BE8E' stroke-width='1.6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Outfit:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="index-style.css?v=20261210">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="index-style.css?v=20261210b">
 </head>
 <body>
 
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html" aria-label="サポートサービス比較 トップ">
-        <svg class="brand-mark" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="#0770E3"/>
-          <rect x="6" y="16" width="5" height="10" rx="1.5" fill="#fff" opacity=".55"/>
-          <rect x="13.5" y="9" width="5" height="17" rx="1.5" fill="#fff"/>
-          <rect x="21" y="13" width="5" height="13" rx="1.5" fill="#fff" opacity=".8"/>
-        </svg>
+        <span class="brand-mark" aria-hidden="true">比</span>
         <span class="brand-name">サポートサービス比較</span>
       </a>
       <a class="nav-pill" href="confirm.html">予約確認</a>
@@ -30,15 +25,10 @@
   </header>
 
   <section class="hero">
-    <div class="hero-bg" aria-hidden="true">
-      <svg class="hero-line" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path pathLength="1" d="M0 150 C 90 140, 150 60, 240 84 S 380 170, 470 128 S 620 40, 720 70 S 860 150, 950 100 S 1090 30, 1200 62" />
-        <circle cx="240" cy="84" r="5" /><circle cx="470" cy="128" r="5" /><circle cx="720" cy="70" r="5" /><circle cx="950" cy="100" r="5" />
-      </svg>
-    </div>
+    <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-inner">
-      <h1>家事・育児・介護を、<br class="br-sp">料金でならべて比べる</h1>
-      <p class="hero-lead">地域と利用日を選ぶと、事業者ごとの合計料金が安い順に並びます。</p>
+      <h1>暮らしを託す前に、<br class="br-sp">ていねいに比べる。</h1>
+      <p class="hero-lead">家事・育児・介護のサービスを、地域とご利用日に合わせて、合計料金の安い順にご案内します。</p>
 
       <!-- 検索条件（URLの ?type=&when=&region= と連動） -->
       <section class="search" aria-label="検索条件">
@@ -48,7 +38,7 @@
             <div class="seg" id="seg-type" role="group" aria-labelledby="lbl-type"></div>
           </div>
           <div class="field">
-            <span class="field-label" id="lbl-when">利用日</span>
+            <span class="field-label" id="lbl-when">ご利用日</span>
             <div class="seg" id="seg-when" role="group" aria-labelledby="lbl-when"></div>
           </div>
         </div>
@@ -67,15 +57,15 @@
         <div class="cat-list" id="cat-tags"></div>
       </div>
       <div class="panel panel-note">
-        <h2 class="panel-title">比べ方</h2>
-        <p>料金は<strong>2時間利用した場合の合計</strong>にそろえています。他チームのサイトの空き状況は目安で、予約の前に各サイトで確認します。</p>
+        <h2 class="panel-title">ご案内</h2>
+        <p>料金は<strong>2時間ご利用の場合の合計</strong>にそろえています。空き状況の一部は目安です。ご予約の前に、各サイトでご確認ください。</p>
       </div>
     </aside>
 
     <main class="main">
       <div class="result-head">
         <h2 class="result-title" id="summary" aria-live="polite">検索中…</h2>
-        <button class="btn-ghost" id="btn-copy" type="button">この検索のリンクをコピー</button>
+        <button class="btn-ghost" id="btn-copy" type="button">この条件のリンクをコピー</button>
       </div>
       <div id="notice"></div>
 
@@ -97,12 +87,13 @@
 
   <footer class="footer">
     <div class="footer-inner">
+      <p>サポートサービス比較</p>
       <p>授業用の架空サイトです。実際のサービスはありません。</p>
       <p>Kiyora 家事サポートの料金は、Kiyora が公開しているデータから取得しています。ほかの事業者はサイトの料金式を反映したものか、サンプルです。</p>
     </div>
   </footer>
 
-  <script src="providers.js?v=20261210"></script>
-  <script src="index-script.js?v=20261210"></script>
+  <script src="providers.js?v=20261210b"></script>
+  <script src="index-script.js?v=20261210b"></script>
 </body>
 </html>
