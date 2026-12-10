@@ -67,6 +67,16 @@
   }
   function moveThumbs() { moveThumb($("seg-type")); moveThumb($("seg-when")); }
 
+  // 日付の指定欄（翌日以降のときだけ表示）。今日〜60日先まで選べる
+  function syncDateInput() {
+    var wrap = $("date-pick"), input = $("date-input");
+    var today = C.todayJST();
+    wrap.hidden = state.when !== "later";
+    input.min = today;
+    input.max = C.addDays(today, C.MAX_AHEAD);
+    input.value = state.date || "";
+  }
+
   function syncControls() {
     function mark(selector, attr, current) {
       Array.prototype.forEach.call(document.querySelectorAll(selector), function (b) {
@@ -78,6 +88,7 @@
     mark("#seg-type .seg-btn", "data-type", state.type);
     mark("#seg-when .seg-btn", "data-when", state.when);
     mark("#region-chips .chip-region", "data-region", state.region);
+    syncDateInput();
     moveThumbs();
   }
 
@@ -151,6 +162,7 @@
         if (v > worst) worst = v;
       });
       if (state.date && r.dates.indexOf(state.date) === -1) state.date = "";
+      syncDateInput();
       $("date-strip").className = "date-strip" + (fresh ? " is-fresh" : "");
       $("date-strip").innerHTML = r.dates.map(function (d, i) {
         var v = minByDate[d];
@@ -311,6 +323,18 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(window.location.href).then(done, done);
       else done();
     }
+  });
+
+  // 日付の指定：今日を選んだら「当日利用」に、ほかの日は「翌日以降」でその日を表示する
+  $("date-input").addEventListener("change", function () {
+    var value = this.value;
+    var today = C.todayJST();
+    if (!value) { state.date = ""; syncUrl(); if (result) render(); return; }
+    if (!C.isDate(value) || value < today || value > C.addDays(today, C.MAX_AHEAD)) { syncDateInput(); return; }
+    if (value === today) { state.when = "today"; state.date = ""; runSearch(); return; }
+    state.date = value;
+    if (result && result.dates.indexOf(value) > -1) { syncUrl(); render(); }
+    else runSearch();
   });
 
   buildControls();

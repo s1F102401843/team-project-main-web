@@ -55,19 +55,16 @@ a { color: var(--brass-d); }
 .nav-pill:hover::after { transform: scaleX(1); }
 
 /* ---------- ヒーロー + 検索 ---------- */
-.hero { position: relative; background: var(--sumi); color: #fff; padding: 64px 0 0; }
+.hero { position: relative; background: var(--sumi); color: #fff; padding: 36px 0 0; }
 .hero-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .hero-bg::before { content: ""; position: absolute; top: -30%; right: -8%; width: 62%; height: 150%; background: radial-gradient(closest-side, rgba(176, 141, 87, .22), rgba(176, 141, 87, 0)); }
 .hero-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, 0) 40%); }
 .hero-inner { position: relative; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-.hero h1 { font-family: var(--font-head); font-size: clamp(1.7rem, 4.6vw, 2.9rem); font-weight: 700; line-height: 1.5; letter-spacing: .08em; }
-.hero-lead { margin-top: 18px; color: #B9B6AC; font-size: .95rem; max-width: 34em; line-height: 1.95; }
-.hero h1::before { content: ""; display: block; width: 56px; height: 1px; background: var(--brass); margin-bottom: 28px; transform-origin: left; animation: rule 1.4s .3s var(--ease) both; }
 .br-sp { display: none; }
 
 .search {
   position: relative;
-  margin: 48px 0 -64px;
+  margin: 0 0 -64px;
   background: var(--paper);
   color: var(--ink);
   border-top: 2px solid var(--brass);
@@ -87,6 +84,12 @@ a { color: var(--brass-d); }
 .seg-btn:hover { color: var(--ink); }
 .seg-btn.is-active { color: var(--ink); font-weight: 700; }
 
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.when-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 32px; }
+.date-pick { display: inline-flex; align-items: center; gap: 12px; padding-bottom: 2px; animation: rise .5s var(--ease) both; }
+.date-pick-label { font-size: .78rem; color: var(--sub); letter-spacing: .12em; white-space: nowrap; }
+.date-pick input { font: inherit; font-size: .98rem; letter-spacing: .04em; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink); padding: 6px 2px 7px; min-width: 9.5em; cursor: pointer; transition: border-color .25s; }
+.date-pick input:hover, .date-pick input:focus { border-color: var(--brass); }
 .region-chips { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; }
 .chip-region { position: relative; border: 0; background: transparent; padding: 8px 0 10px; font-size: 1rem; font-weight: 500; color: var(--sub); cursor: pointer; transition: color .25s; }
 .chip-region::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--brass); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease); }
@@ -217,8 +220,6 @@ a { color: var(--brass-d); }
 @keyframes rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .results.is-fresh .offer { animation: rise .7s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
 .date-strip.is-fresh .day-bar i { animation: grow .8s var(--ease) both; animation-delay: calc(var(--i, 0) * 30ms); }
-.hero h1 { animation: rise .9s .05s var(--ease) both; }
-.hero-lead { animation: rise .9s .25s var(--ease) both; }
 .search { animation: rise .9s .4s var(--ease) both; }
 
 /* ---------- フッター ---------- */
@@ -280,11 +281,10 @@ a { color: var(--brass-d); }
   body { font-size: 14.5px; }
   .topbar-inner { padding: 0 18px; height: 56px; }
   .brand-name { font-size: .92rem; letter-spacing: .08em; }
-  .hero { padding-top: 40px; }
+  .hero { padding-top: 24px; }
   .hero-inner, .layout, .footer-inner, .page, .page-hero-inner { padding-left: 18px; padding-right: 18px; }
-  .hero-lead { font-size: .88rem; line-height: 1.9; }
-  .br-sp { display: inline; }
-    .search { margin-top: 32px; padding: 4px 20px 2px; }
+    .br-sp { display: inline; }
+    .search { margin-top: 0; padding: 4px 20px 2px; }
   .search-row { grid-template-columns: 1fr; }
   .search-row .field + .field { padding-left: 0; margin-left: 0; border-left: 0; border-top: 1px solid var(--line); }
   .field { padding: 16px 0 12px; }

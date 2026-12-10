@@ -51,6 +51,7 @@ index.html?type=housework&when=today&region=kanto
 
 - 値が間違っていた場合（例：`region=okinawa`）は、`housework` / `later` / `kanto` で表示します。
 - `when=later` は、明日から14日間を比べます。日付を指定しなければ、各サービスの最安日を表示します。
+- 画面の「日付を指定」で、今日から60日先までの日付を選べます（今日を選ぶと「当日利用」に切り替わります）。選んだ日を含む14日間が日付のならびに出ます。`providers.js` の `MAX_AHEAD` で上限を変えられます。
 
 ## ファイル
 

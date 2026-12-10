@@ -51,6 +51,9 @@
   // 「翌日以降」で比べる日数（明日から何日ぶんか）
   var WINDOW_DAYS = 14;
 
+  // 日付を指定できる、いちばん先の日（今日から何日後まで）
+  var MAX_AHEAD = 60;
+
   // 比較サイトから予約へ送るときに付ける ref（Kiyora の予約ページに「◯◯から来ました」と出る）
   var REF = "support-hikaku";
 
@@ -420,10 +423,25 @@
     };
   }
 
+  // 比べる日付のならび。日付が指定されていれば、その日が入る14日間にする
+  function windowDates(q, date, today) {
+    if (q.when === "today") return [today];
+    var first = addDays(today, 1);
+    var last = addDays(today, MAX_AHEAD);
+    var start = first;
+    if (isDate(date) && date >= first && date <= last) {
+      start = addDays(date, -3);
+      if (start < first) start = first;
+      var maxStart = addDays(last, -(WINDOW_DAYS - 1));
+      if (start > maxStart) start = maxStart;
+    }
+    return range(start, WINDOW_DAYS);
+  }
+
   function search(params) {
     var q = normalizeParams(params);
     var today = todayJST();
-    var dates = q.when === "today" ? [today] : range(addDays(today, 1), WINDOW_DAYS);
+    var dates = windowDates(q, params && params.date, today);
     var sources = SOURCES.filter(function (s) {
       return s.enabled !== false && s.type === q.type && s.regions.indexOf(q.region) > -1;
     });
@@ -461,7 +479,7 @@
 
   global.Compare = {
     TYPES: TYPES, WHEN: WHEN, REGIONS: REGIONS, CATEGORIES: CATEGORIES, SOURCES: SOURCES,
-    WINDOW_DAYS: WINDOW_DAYS, REF: REF, TEAM_BASE: TEAM_BASE, COMPARE_HOURS: COMPARE_HOURS,
+    WINDOW_DAYS: WINDOW_DAYS, MAX_AHEAD: MAX_AHEAD, REF: REF, TEAM_BASE: TEAM_BASE, COMPARE_HOURS: COMPARE_HOURS,
     search: search, normalizeParams: normalizeParams, buildUrl: buildUrl,
     todayJST: todayJST, addDays: addDays, isDate: isDate, dateLabel: dateLabel, weekday: weekday
   };

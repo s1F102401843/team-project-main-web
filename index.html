@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="index-style.css?v=20261210b">
+  <link rel="stylesheet" href="index-style.css?v=20261210c">
 </head>
 <body>
 
@@ -27,8 +27,7 @@
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-inner">
-      <h1>暮らしを託す前に、<br class="br-sp">ていねいに比べる。</h1>
-      <p class="hero-lead">家事・育児・介護のサービスを、地域とご利用日に合わせて、合計料金の安い順にご案内します。</p>
+      <h1 class="sr-only">家事・育児・介護サポート比較</h1>
 
       <!-- 検索条件（URLの ?type=&when=&region= と連動） -->
       <section class="search" aria-label="検索条件">
@@ -39,7 +38,13 @@
           </div>
           <div class="field">
             <span class="field-label" id="lbl-when">ご利用日</span>
-            <div class="seg" id="seg-when" role="group" aria-labelledby="lbl-when"></div>
+            <div class="when-row">
+              <div class="seg" id="seg-when" role="group" aria-labelledby="lbl-when"></div>
+              <label class="date-pick" id="date-pick" hidden>
+                <span class="date-pick-label">日付を指定</span>
+                <input type="date" id="date-input">
+              </label>
+            </div>
           </div>
         </div>
         <div class="field field--region">
@@ -93,7 +98,7 @@
     </div>
   </footer>
 
-  <script src="providers.js?v=20261210b"></script>
-  <script src="index-script.js?v=20261210b"></script>
+  <script src="providers.js?v=20261210c"></script>
+  <script src="index-script.js?v=20261210c"></script>
 </body>
 </html>
